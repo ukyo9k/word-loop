@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Loop — chain words, close the loop</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <div class="brand"><span class="logo" aria-hidden="true">&#8635;</span><h1>WORD LOOP</h1></div>
+    <p class="tagline">Every word must start where the last one ended.</p>
+    <div id="timer" class="timer" aria-label="Time left">
+      <div id="timer-fill"></div><span id="timer-text">1:30</span>
+    </div>
+  </header>
+
+  <main class="table">
+    <section class="board-wrap">
+      <div id="grid" role="grid" aria-label="Letter grid"></div>
+      <p class="hint">Click neighbouring letters, or move with arrow keys and press Space.
+        Enter submits, Backspace undoes, Esc clears.</p>
+    </section>
+
+    <aside class="panel">
+      <div class="score-row">
+        <div class="score-box">SCORE<strong id="score">0</strong></div>
+        <div class="score-box">CHAIN<strong id="chain">&times;1</strong></div>
+      </div>
+      <div id="anchor-card" class="anchor free">FREE START &mdash; any letter goes</div>
+      <div id="current-word" class="current-word" aria-live="polite">&nbsp;</div>
+      <p id="feedback" class="feedback" role="status"></p>
+      <div class="actions">
+        <button id="submit-btn" type="button">Submit word (Enter)</button>
+        <button id="clear-btn" type="button">Clear (Esc)</button>
+      </div>
+      <h2>Words found <span id="found-count">0</span></h2>
+      <ol id="history" class="history"></ol>
+    </aside>
+  </main>
+
+  <div id="start-screen" class="overlay">
+    <div class="card">
+      <p class="eyebrow">A WORD GAME WITH A TWIST</p>
+      <h2>WORD LOOP</h2>
+      <p class="lede">Spell words on the letter grid &mdash; but every word must start
+        with the last letter of the word before it. Chain words, close the loop,
+        beat the clock.</p>
+      <ol class="rules">
+        <li><b>Spell a word.</b> Tap neighbouring letters (up, down, sideways, diagonal),
+          3 letters or more, then Enter or Submit. Only words in the list count.</li>
+        <li><b>Follow the anchor.</b> Your next word must start with the last letter of
+          the word you just played. That letter glows gold &mdash; the board always
+          keeps one for you.</li>
+        <li><b>Grow the chain.</b> Every word in a row without a miss raises your
+          multiplier: &times;1, &times;2, &times;3&hellip; A rejected word breaks the chain.</li>
+        <li><b>Close the loop.</b> A word that starts <i>and</i> ends on the same letter
+          scores &times;3 and frees your next start.</li>
+        <li><b>90 seconds.</b> Used letters refill with fresh ones. Find as many words
+          as you can.</li>
+      </ol>
+      <p class="controls"><b>Controls.</b> Mouse: click tiles, click a picked tile to rewind.
+        Keyboard: arrow keys move, Space picks a letter, Enter submits, Backspace undoes,
+        Esc clears.</p>
+      <button id="start-btn" type="button">Start &mdash; 90 seconds</button>
+    </div>
+  </div>
+
+  <div id="end-screen" class="overlay hidden">
+    <div class="card">
+      <p class="eyebrow">TIME&rsquo;S UP</p>
+      <h2 id="end-title">Round over</h2>
+      <p class="final-score"><span id="final-score">0</span> points</p>
+      <dl class="stats">
+        <div><dt>Words found</dt><dd id="stat-words">0</dd></div>
+        <div><dt>Longest word</dt><dd id="stat-longest">&mdash;</dd></div>
+        <div><dt>Best chain</dt><dd id="stat-chain">0</dd></div>
+        <div><dt>Loops closed</dt><dd id="stat-loops">0</dd></div>
+      </dl>
+      <ol id="end-history" class="history"></ol>
+      <button id="again-btn" type="button">Play again</button>
+    </div>
+  </div>
+
+  <p id="status" role="status" aria-live="polite"></p>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
